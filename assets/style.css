@@ -279,3 +279,7 @@ a.contact-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba
   .mobile-bar a { text-align: center; padding: 12px; border-radius: 12px; font-weight: 600; font-size: 16px; background: var(--accent); color: #fff; }
   .mobile-bar a.line { background: var(--line); }
 }
+
+
+@media (max-width: 1100px) and (min-width: 761px) { .nav-inner { gap: 20px; } .nav-links { gap: 14px; } .nav-links a { font-size: 13px; white-space: nowrap; } }
+@media (max-width: 960px) and (min-width: 761px) { .brand-name { display: none; } }
