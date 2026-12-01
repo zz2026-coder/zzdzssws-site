@@ -31,6 +31,23 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // 深色模式切換（記住訪客的選擇）
+  var themeBtn = document.getElementById('themeToggle');
+  var root = document.documentElement;
+  function setTheme(t) {
+    if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#000000' : '#ffffff');
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? '切換淺色模式' : '切換深色模式');
+  }
+  if (themeBtn) {
+    if (root.getAttribute('data-theme') === 'dark') setTheme('dark');
+    themeBtn.addEventListener('click', function () {
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   // 頁尾年份自動更新
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
