@@ -144,7 +144,7 @@ ul, ol { list-style: none; }
 
 /* ---------- 首頁主視覺 ---------- */
 .hero { padding: 128px 24px 0; text-align: center; }
-.hero h1 {
+.hero .hero-title {
   font-size: clamp(44px, 8vw, 88px); font-weight: 700; line-height: 1.05;
   letter-spacing: -1.5px; margin-bottom: 20px;
 }
